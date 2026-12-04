@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       !description || description.length > 5000) {
     return NextResponse.json({ error: "Check your name, email and message." }, { status: 400 });
   }
-  if (!process.env.SEND_EMAIL || !process.env.PASS) {
+  if (process.env.CONTACT_FORM_ENABLED !== "true" || !process.env.SEND_EMAIL || !process.env.PASS) {
     return NextResponse.json({ error: "The form is unavailable. Please email directly." }, { status: 503 });
   }
   try {

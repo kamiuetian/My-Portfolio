@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Use the existing Vercel project environment for connected services. Public portfolio content is read from `data/projects.json`; browsing it does not require a live project database. Contact delivery requires the configured `SEND_EMAIL` and `PASS` SMTP environment variables. Never commit or upload local credentials.
+Use the existing Vercel project environment for connected services. Public portfolio content is read from `data/projects.json`; browsing it does not require a live project database. The contact form prepares an email draft that the visitor reviews and sends in their own email app. The legacy server sender stays disabled unless `CONTACT_FORM_ENABLED=true` and valid `SEND_EMAIL` and `PASS` SMTP settings are supplied. Never commit or upload local credentials.
 
 ```sh
 npm run build
@@ -30,6 +30,6 @@ Use verified contribution statements and label prototypes or restricted previews
 
 ## Deployment and verification
 
-The existing Vercel project is `my-portfolio`. Build and check the homepage, project index, case study pages, mobile navigation and CV download before promoting a deployment. Exercise contact success/failure with intercepted browser responses; do not send test emails without authorization.
+The existing Vercel project is `my-portfolio`. Build and check the homepage, project index, case study pages, mobile navigation and CV download before promoting a deployment. Check contact validation and the prepared draft without sending an email.
 
 `kamiuetian.github.io` and its ExamFlow video guide are separate deployments. This site links to the online CV and does not deploy or modify those repositories.
