@@ -1,124 +1,32 @@
-"use client";
-
-import React from "react";
-import Title from "./ui/Title";
-import { config } from "@/constant";
-import SubTitle from "./ui/SubTitle";
-import Paragraph from "./ui/Paragraph";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import Button from "./ui/Button";
-import { ArrowTopRightIcon, EyeOpenIcon } from "@radix-ui/react-icons";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import type { ProjectRecord } from "@/lib/projects";
 import ProjectVisual from "./ProjectVisual";
 
-interface ProjectsProps {
-  projects: ProjectRecord[];
-}
-
-function Projects({ projects }: ProjectsProps) {
-  const router = useRouter();
-
+export default function Portfolio({ projects }: { projects: ProjectRecord[] }) {
   return (
-    <div className="py-12 flex flex-col lg:items-center" id="portfolio">
-      <div className="lg:text-center">
-        <Title title={config.portfolio.title} />
-        <SubTitle title={config.portfolio.subTitle} />
-        <Paragraph content={config.portfolio.content} />
-        <div className="inline-block" data-aos="fade-up">
-          <Button
-            onClick={() => {
-              router.push("/projects");
-            }}
-          >
-            <span className="mr-1">
-              <EyeOpenIcon />
-            </span>{" "}
-            View all Projects
-          </Button>
+    <section id="portfolio" aria-labelledby="work-heading" className="border-t border-slate-200 py-14">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <h2 id="work-heading" className="text-3xl font-semibold tracking-tight text-slate-900">Recent work, in detail.</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate-600">The products, the engineering behind them, and my contribution. Start with the three latest projects.</p>
         </div>
+        <Link href="/projects" className="inline-flex shrink-0 items-center gap-2 font-medium text-green-800 underline underline-offset-4">All projects <ArrowTopRightIcon aria-hidden="true" /></Link>
       </div>
-      <div className="mt-8">
-        <Carousel
-          opts={{
-            align: "start",
-          }}
-          data-aos="fade-in"
-          className="w-full max-w-sm md:max-w-5xl m-auto"
-        >
-          <CarouselContent>
-            {projects.map((project) => (
-              <CarouselItem
-                key={project.id}
-                className="md:basis-1/2 lg:basis-1/3"
-                data-aos="fade-up"
-              >
-                <div className="p-1 h-full">
-                  <Card className="p-0 h-full rounded-lg overflow-hidden shadow-sm">
-                    <CardContent className="p-0">
-                      <ProjectVisual project={project} />
-                    </CardContent>
-                    <CardHeader className="p-5">
-                      <CardTitle className="text-xl leading-snug">
-                        {project.title}
-                      </CardTitle>
-                      <CardDescription className="mt-2 line-clamp-4">
-                        {project.description}
-                      </CardDescription>
-                      {project.role ? (
-                        <p className="pt-2 text-xs font-medium uppercase tracking-wide text-green-700">
-                          {project.role}
-                        </p>
-                      ) : null}
-                    </CardHeader>
-                    <CardFooter className="flex flex-wrap gap-3 p-5 pt-0">
-                      <Button
-                        onClick={() => {
-                          router.push(`/projects/${project.id}`);
-                        }}
-                      >
-                        <EyeOpenIcon /> Details
-                      </Button>
-                      {project.url ? (
-                        <Button
-                          variant="plain"
-                          onClick={() => {
-                            window.open(
-                              project.url,
-                              "_blank",
-                              "noopener,noreferrer"
-                            );
-                          }}
-                        >
-                          Live site <ArrowTopRightIcon />
-                        </Button>
-                      ) : null}
-                    </CardFooter>
-                  </Card>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+      <div className="mt-9 grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map(project => (
+          <article key={project.id} className="flex min-w-0 flex-col">
+            <Link href={`/projects/${project.id}`} aria-label={`Read ${project.title} case study`} className="block overflow-hidden rounded-xl">
+              <ProjectVisual project={project} />
+            </Link>
+            <h3 className="mt-5 text-xl font-semibold text-slate-900"><Link href={`/projects/${project.id}`} className="hover:text-green-800">{project.title}</Link></h3>
+            <p className="mt-2 text-sm font-medium text-green-800">{project.role}{project.status ? ` · ${project.status}` : ""}</p>
+            <p className="mt-3 leading-relaxed text-slate-600">{project.description}</p>
+            <p className="mb-5 mt-4 text-sm leading-relaxed text-slate-600">{project.stack?.slice(0, 4).join(" · ")}</p>
+            <Link href={`/projects/${project.id}`} className="mt-auto inline-flex items-center gap-2 font-medium text-green-800 underline underline-offset-4">{project.challenge ? "Read case study" : "Explore project"}<ArrowTopRightIcon aria-hidden="true" /></Link>
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
-
-export default Projects;

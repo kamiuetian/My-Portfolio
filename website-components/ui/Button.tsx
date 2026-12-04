@@ -16,7 +16,7 @@ function Button({ children, variant, onClick }: ButtonProperties) {
               onClick();
             }
           }}
-          className="text-slate-400 cursor-pointer flex items-center gap-2 hover:text-slate-700"
+          className="text-slate-600 cursor-pointer flex items-center gap-2 hover:text-green-800"
         >
           {children}
         </button>

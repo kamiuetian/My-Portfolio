@@ -1,27 +1,13 @@
-import React from "react";
-import {
-  LinkedInLogoIcon,
-  GitHubLogoIcon,
-  InstagramLogoIcon
-} from "@radix-ui/react-icons";
-import { config } from "@/constant";
-
-function ContactForm() {
+export default function Footer() {
   return (
-    <div className="flex flex-col md:flex-row md:justify-between justify-center gap-6 pb-6">
-      <div>
-        <p className="text-gray-500">{config.footer.leftContent}</p>
-      </div>
-      <div>
-        <p className="text-gray-500">{config.footer.centerContent}</p>
-      </div>
-      <div className="flex gap-5">
-        <a className="border border-green-500 p-2 rounded-full hover:scale-105 hover:bg-green-600 delay-75 transition-transform group"><LinkedInLogoIcon width={18} height={18} className="text-green-500 hover:text-white"/></a>
-        <a className="border border-green-500 p-2 rounded-full hover:scale-105 hover:bg-green-600 delay-75 transition-transform group"><GitHubLogoIcon width={18} height={18} className="text-green-500 hover:text-white"/></a>
-        <a className="border border-green-500 p-2 rounded-full hover:scale-105 hover:bg-green-600 delay-75 transition-transform group"><InstagramLogoIcon width={18} height={18} className="text-green-500 hover:text-white"/></a>
-      </div>
+    <div className="flex flex-col justify-between gap-5 pb-8 text-sm text-slate-600 md:flex-row">
+      <p>© {new Date().getFullYear()} Muhammad Kamran</p>
+      <nav aria-label="Social and CV links" className="flex flex-wrap gap-x-6 gap-y-3">
+        <a className="hover:text-green-800 underline underline-offset-4" href="https://github.com/kamiuetian" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a className="hover:text-green-800 underline underline-offset-4" href="https://www.linkedin.com/in/muhammad-kamran-257b4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a className="hover:text-green-800 underline underline-offset-4" href="https://kamiuetian.github.io/">Online CV</a>
+        <a className="hover:text-green-800 underline underline-offset-4" href="mailto:m.kamran@cuiatk.edu.pk">Email</a>
+      </nav>
     </div>
   );
 }
-
-export default ContactForm;

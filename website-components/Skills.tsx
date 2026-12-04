@@ -1,41 +1,17 @@
-'use client';
+const skills = [
+  ["Web applications", "React, Next.js, TypeScript and accessible, responsive interfaces."],
+  ["Backend & data", "Node.js, Fastify, PHP, Laravel, PostgreSQL and background workers."],
+  ["Product integrations", "AI APIs, document processing, streaming audio and Android integration."],
+  ["Delivery & quality", "Git, Docker, deployment, automated checks and production troubleshooting."],
+];
 
-import React from "react";
-import Title from "@/website-components/ui/Title";
-import SubTitle from "@/website-components/ui/SubTitle";
-import Paragraph from "@/website-components/ui/Paragraph";
-import Button from "@/website-components/ui/Button";
-import { RocketIcon } from "@radix-ui/react-icons";
-import { config } from "@/constant";
-import { useRouter } from "next/navigation";
-
-function Skills() {
-  const router = useRouter();
+export default function Skills() {
   return (
-    <div className="flex flex-col sm:justify-center justify-center gap-11 py-12" id="skills" data-aos="fade-up">
-      <div className="sm:w-1/2 sm:m-auto md:text-center">
-        <Title title={config.mySkills.title} />
-        <SubTitle title={config.mySkills.subTitle} />
-        <Paragraph content={config.mySkills.content} />
-        <div className="mt-2 sm:inline-block" data-aos="fade-up">
-          <Button onClick={() => {
-            router.push("/#contact")
-          }}><RocketIcon/><span className="ml-1">{config.mySkills.actionButton.name}</span></Button>
-        </div>
-      </div>
-      <div>
-        <div className="flex gap-10 flex-col sm:flex-row sm:justify-evenly">
-          {config.mySkills.skills.map((skill, index: number) => (
-            <div className="w-48" key={index.toString()} data-aos="fade-up">
-              <skill.icon width={36} height={36} className="text-slate-500"/>
-              <h4 className="text-lg font-medium mt-4 mb-1">{skill.title}</h4>
-              <p className="text-slate-400 font-light">{skill.subTitle}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <section id="skills" aria-labelledby="skills-heading" className="border-t border-slate-200 py-14">
+      <h2 id="skills-heading" className="text-3xl font-semibold tracking-tight text-slate-900">What I bring to a product team.</h2>
+      <dl className="mt-8 grid gap-x-12 gap-y-7 md:grid-cols-2">
+        {skills.map(([title, detail]) => <div key={title}><dt className="text-lg font-semibold text-slate-900">{title}</dt><dd className="mt-2 leading-relaxed text-slate-600">{detail}</dd></div>)}
+      </dl>
+    </section>
   );
 }
-
-export default Skills;

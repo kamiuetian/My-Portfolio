@@ -1,111 +1,35 @@
-﻿"use client";
+"use client";
 
-import React, { useEffect, useState } from "react";
-import Logo from "@/public/images/logo.svg";
 import Image from "next/image";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet";
-import { HamburgerMenuIcon } from "@radix-ui/react-icons";
-import { config } from "@/constant";
 import Link from "next/link";
+import Logo from "@/public/images/logo.svg";
+import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { HamburgerMenuIcon } from "@radix-ui/react-icons";
 
-function Header() {
-  const [scrolled, setScrolled] = useState(false);
+const navigation = [
+  { name: "Projects", href: "/#portfolio" },
+  { name: "Experience", href: "/#about" },
+  { name: "Skills", href: "/#skills" },
+  { name: "Contact", href: "/#contact" },
+];
 
-  const onPageScroll = () => {
-    const navHeight = 82;
-    if (window.scrollY > navHeight) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
-    }
-  };
-
-  useEffect(() => {
-    document.addEventListener("scroll", onPageScroll);
-    return () => {
-      document.removeEventListener("scroll", onPageScroll);
-    };
-  }, []);
-
+export default function Header() {
   return (
-    <header
-      className={`py-6 fixed w-full z-50 delay-75 transition-colors ${
-        scrolled ? "bg-white shadow-sm" : ""
-      }`}
-    >
-      <div className="container max-w-6xl flex justify-between items-center">
-        <Link href="/">
-          <Image
-            src={Logo}
-            priority={true}
-            alt="MuhammadKamran.dev"
-            className="h-auto w-[190px] sm:w-[230px]"
-          />
-        </Link>
-        <nav className="hidden md:block">
-          <div className="flex gap-4 items-center">
-            {config.header.leftMenu.map((menu, index) => (
-              <Link
-                href={menu.id}
-                className="text-slate-500 hover:text-slate-950 cursor-pointer"
-                key={index.toString()}
-              >
-                {menu.name}
-              </Link>
-            ))}
-          </div>
-        </nav>
-        <div className="hidden md:block">
-          {config.header.rightMenu.map((menu, index) => (
-            <Link
-              href={menu.href ?? "#"}
-              className="border border-green-600 py-2 px-4 text-green-600 hover:bg-green-600 transition-all delay-75 hover:text-white rounded-sm cursor-pointer"
-              key={index.toString()}
-            >
-              {menu.name}
-            </Link>
-          ))}
-        </div>
-        <div className="md:hidden">
-          <Sheet modal key={212}>
-            <SheetTrigger asChild>
-              <HamburgerMenuIcon
-                className="text-slate-400"
-                width={24}
-                height={24}
-              />
-            </SheetTrigger>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white py-5">
+      <div className="container flex max-w-6xl items-center justify-between gap-5">
+        <Link href="/" aria-label="Muhammad Kamran — home"><Image src={Logo} priority alt="Muhammad Kamran" className="h-auto w-[180px] sm:w-[210px]" /></Link>
+        <nav aria-label="Main navigation" className="hidden lg:block"><ul className="flex items-center gap-6">{navigation.map(item => <li key={item.href}><Link href={item.href} className="text-sm font-medium text-slate-700 hover:text-green-800">{item.name}</Link></li>)}</ul></nav>
+        <a href="/MUHAMMAD_KAMRAN_Resume.pdf" download className="hidden rounded-md border border-green-700 px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-50 lg:inline-flex">Download CV</a>
+        <div className="lg:hidden">
+          <Sheet>
+            <SheetTrigger asChild><button type="button" aria-label="Open navigation" className="flex h-11 w-11 items-center justify-center rounded-md border border-slate-300 text-slate-800"><HamburgerMenuIcon width={22} height={22} aria-hidden="true" /></button></SheetTrigger>
             <SheetContent>
-              <SheetDescription>
-                <div className="flex flex-col gap-4 items-center mt-4">
-                  {config.header.leftMenu.map((menu, index) => (
-                    <Link
-                      href={menu.id}
-                      className="text-lg text-slate-400 hover:text-slate-950 cursor-pointer"
-                      key={index.toString()}
-                    >
-                      <SheetClose>{menu.name}</SheetClose>
-                    </Link>
-                  ))}
-                </div>
-                <div className="flex flex-col gap-4 items-center mt-6">
-                  {config.header.rightMenu.map((menu, index) => (
-                    <Link
-                      href={menu.href ?? "#"}
-                      className="text-lg border border-green-600 py-2 px-5 hover:bg-green-600 transition-all delay-75 hover:text-white rounded-sm cursor-pointer"
-                      key={index.toString()}
-                    >
-                      <SheetClose>{menu.name}</SheetClose>
-                    </Link>
-                  ))}
-                </div>
-              </SheetDescription>
+              <SheetTitle>Navigation</SheetTitle>
+              <SheetDescription className="sr-only">Explore projects, experience, skills and contact information.</SheetDescription>
+              <nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-3">
+                {navigation.map(item => <SheetClose asChild key={item.href}><Link href={item.href} className="rounded-md px-3 py-3 text-lg font-medium text-slate-800 hover:bg-green-50">{item.name}</Link></SheetClose>)}
+                <SheetClose asChild><a href="/MUHAMMAD_KAMRAN_Resume.pdf" download className="mt-3 rounded-md bg-green-700 px-4 py-3 font-medium text-white">Download CV</a></SheetClose>
+              </nav>
             </SheetContent>
           </Sheet>
         </div>
@@ -113,5 +37,3 @@ function Header() {
     </header>
   );
 }
-
-export default Header;

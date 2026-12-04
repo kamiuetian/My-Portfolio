@@ -76,6 +76,17 @@
   body {
     @apply bg-background text-foreground;
   }
+  [id] { scroll-margin-top: 112px; }
+  :focus-visible { outline: 3px solid #15803d; outline-offset: 4px; }
+  ::selection { background: #dcfce7; color: #14532d; }
+  input, textarea { caret-color: #15803d; }
+  .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 100; background: #166534; color: white; padding: 0.75rem 1rem; }
+  .skip-link:focus { top: 1rem; }
+  @media (max-width: 639px) { .container { padding-left: 1.25rem; padding-right: 1.25rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
 
   .website-bg-static::before {
     content: '';

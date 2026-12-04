@@ -1,25 +1,17 @@
 import { GeistSans } from 'geist/font/sans'
 import './globals.css'
-import 'aos/dist/aos.css'
 import { Toaster } from "@/components/ui/toaster"
 
-const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://muhammadkamran.dev");
-const siteUrl = rawSiteUrl.startsWith("http")
-  ? rawSiteUrl
-  : `https://${rawSiteUrl}`;
+const siteUrl = "https://www.muhammadkamran.dev";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Muhammad Kamran | Full Stack Developer, AI Researcher, Educator",
+    default: "Muhammad Kamran | Full-Stack & Product Engineer",
     template: "%s | Muhammad Kamran",
   },
   description:
-    "Muhammad Kamran is a full stack developer, AI researcher, and educator bridging academia and industry. He builds AI, web, and crypto products with a focus on generative AI, recommender systems, and reinforcement learning.",
+    "Full-stack development across React, Next.js, Node.js and PostgreSQL. Explore Muhammad Kamran’s work on FedWin, Benchwarmer FM, RoadEcho and other web products.",
   keywords: [
     "Muhammad Kamran",
     "full stack developer",
@@ -38,18 +30,18 @@ export const metadata = {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Muhammad Kamran | Full Stack Developer, AI Researcher, Educator",
+    title: "Muhammad Kamran | Full-Stack & Product Engineer",
     description:
-      "Full stack developer, AI researcher, and educator bridging academia and industry with AI, web, and crypto products.",
+      "Recent product work, engineering decisions and experience across web applications, AI services and mobile integration.",
     url: siteUrl,
     siteName: "Muhammad Kamran",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Kamran | Full Stack Developer, AI Researcher, Educator",
+    title: "Muhammad Kamran | Full-Stack & Product Engineer",
     description:
-      "Full stack developer, AI researcher, and educator bridging academia and industry with AI, web, and crypto products.",
+      "Recent product work, engineering decisions and experience across web applications, AI services and mobile integration.",
   },
 };
 

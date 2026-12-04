@@ -1,8 +1,14 @@
 import Link from "next/link";
 import WebsiteMainLayout from "@/website-components/layout/WebsiteMainLayout";
-import SubTitle from "@/website-components/ui/SubTitle";
 import { readProjectsFile } from "@/lib/projects";
 import { ArrowTopRightIcon } from "@radix-ui/react-icons";
+import ProjectVisual from "@/website-components/ProjectVisual";
+
+export const metadata = {
+  title: "Projects",
+  description: "Recent full-stack case studies and selected client projects by Muhammad Kamran.",
+  alternates: { canonical: "https://www.muhammadkamran.dev/projects" },
+};
 
 async function Projects() {
   const projects = await readProjectsFile();
@@ -11,10 +17,9 @@ async function Projects() {
     <WebsiteMainLayout>
       <section className="py-10 relative z-10">
         <div className="max-w-3xl">
-          <SubTitle title="Projects" />
-          <p className="mt-3 text-slate-500">
-            Product work across full-stack platforms, AI tools, Web3 products,
-            WordPress, mobile apps, and long-running production systems.
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900">Projects</h1>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            Start with the latest case studies, then explore earlier product and client work.
           </p>
         </div>
 
@@ -22,15 +27,16 @@ async function Projects() {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-xl border border-slate-200 bg-white p-5"
             >
+              {project.challenge && <Link href={`/projects/${project.id}`} aria-label={`Read ${project.title} case study`} className="mb-5 block"><ProjectVisual project={project} /></Link>}
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <Link
+                <h2><Link
                   href={`/projects/${project.id}`}
                   className="text-2xl font-medium text-slate-800 hover:text-green-700"
                 >
                   {project.title}
-                </Link>
+                </Link></h2>
                 {project.url ? (
                   <a
                     href={project.url}
@@ -38,11 +44,12 @@ async function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-sm text-green-700 hover:text-green-900"
                   >
-                    Live <ArrowTopRightIcon />
+                    {project.status === "Prototype" ? "Private preview" : "Website"} <ArrowTopRightIcon aria-hidden="true" />
                   </a>
                 ) : null}
               </div>
-              <p className="mt-3 text-slate-500">{project.description}</p>
+              <p className="mt-3 leading-relaxed text-slate-600">{project.description}</p>
+              {project.challenge && <Link href={`/projects/${project.id}`} className="mt-4 inline-flex font-medium text-green-800 underline underline-offset-4">Read case study</Link>}
               {project.role ? (
                 <p className="mt-4 text-sm font-medium text-slate-700">
                   {project.role}

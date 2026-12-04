@@ -1,43 +1,8 @@
-import React from "react";
-import {
-  MobileIcon,
-  EnvelopeClosedIcon,
-  HomeIcon,
-} from "@radix-ui/react-icons";
-import { config } from "@/constant";
-
-function ContactForm() {
+export default function ContactInfo() {
   return (
-    <div className="flex flex-col md:flex-row md:justify-between justify-center gap-11 py-8">
-      <div className="flex gap-4">
-        <span className="p-3 rounded bg-green-500 inline-block">
-          <MobileIcon width={26} height={26} className="text-white"/>
-        </span>
-        <div>
-            <p className="text-gray-500">{config.contactInfo.call.fieldName}</p>
-            <p className="text-gray-400 mt-1">{config.contactInfo.call.value}</p>
-        </div>
-      </div>
-      <div className="flex gap-4">
-        <span className="p-3 rounded bg-green-500 inline-block">
-          <EnvelopeClosedIcon width={26} height={26} className="text-white"/>
-        </span>
-        <div>
-            <p className="text-gray-500">{config.contactInfo.email.fieldName}</p>
-            <p className="text-gray-400 mt-1">{config.contactInfo.email.value}</p>
-        </div>
-      </div>
-      <div className="flex gap-4">
-        <span className="p-3 rounded bg-green-500 inline-block">
-          <HomeIcon width={26} height={26} className="text-white"/>
-        </span>
-        <div>
-            <p className="text-gray-500">{config.contactInfo.address.fieldName}</p>
-            <p className="text-gray-400 mt-1">{config.contactInfo.address.value}</p>
-        </div>
-      </div>
+    <div className="flex flex-col justify-between gap-5 py-6 text-sm text-slate-600 sm:flex-row">
+      <p>Pakistan · UTC+5 · Remote collaboration</p>
+      <p>Prefer a call? <a href="mailto:m.kamran@cuiatk.edu.pk?subject=Arrange%20a%20conversation" className="font-medium text-green-800 underline underline-offset-4">Email to arrange a time.</a></p>
     </div>
   );
 }
-
-export default ContactForm;

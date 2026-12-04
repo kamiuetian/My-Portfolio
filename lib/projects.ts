@@ -15,6 +15,15 @@ export type ProjectRecord = {
   period?: string;
   featured?: boolean;
   highlights?: string[];
+  challenge?: string;
+  contribution?: string;
+  decisions?: string[];
+  outcome?: string;
+  status?: string;
+  accessNote?: string;
+  demo_url?: string;
+  screenshot_alt?: string;
+  screenshot_caption?: string;
 };
 
 type ProjectsFile = {
